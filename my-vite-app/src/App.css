@@ -1,0 +1,285 @@
+/* ── VARIABLES PINKY WINKIE ─────────────────────────────── */
+:root {
+  --primary: #2a1f2d;        /* violet sombre chic */
+  --accent: #ff6fae;        /* rose principal */
+  --accent-light: #ffb3d1;  /* rose clair */
+  --bg: #fff5f8;            /* fond rose très doux */
+  --white: #ffffff;
+  --text: #2b2b2b;
+  --text-light: #7a6b72;
+  --border: #f0d7e2;
+  --radius: 12px;
+  --shadow: 0 8px 25px rgba(255, 111, 174, 0.15);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', sans-serif;
+}
+
+/* ── GLOBAL ─────────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  height: 72px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__logo-text {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.header__nav {
+  display: flex;
+  gap: 40px;
+}
+
+.header__nav a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: 0.3s;
+  color: var(--primary);
+}
+
+.header__nav a:hover {
+  color: var(--accent);
+}
+
+.header__cta {
+  background: var(--accent);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.header__cta:hover {
+  background: #ff4f9a;
+}
+
+/* ── TITRES ─────────────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--primary);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 14px auto 0;
+  border-radius: 10px;
+}
+
+/* ── ACCUEIL ─────────────────────────────────────────────── */
+.accueil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 450px;
+  background: var(--white);
+}
+
+.accueil__image-wrap {
+  overflow: hidden;
+}
+
+.accueil__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s;
+}
+
+.accueil__image:hover {
+  transform: scale(1.05);
+}
+
+.accueil__text {
+  padding: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.accueil__text h2 {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.accueil__text p {
+  color: var(--text-light);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* ── SERVICES ─────────────────────────────────────────────── */
+.services {
+  padding: 80px;
+  background: var(--bg);
+}
+
+.service-card__icon {
+  width: 95px;
+  height: 95px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+.service-card:hover .service-card__icon {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+/* ── CHAMBRES ─────────────────────────────────────────────── */
+.chambres {
+  padding: 80px;
+  background: var(--white);
+}
+
+.chambres__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.chambre-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+.chambre-card:hover {
+  transform: translateY(-10px);
+}
+
+.chambre-card__img-wrap {
+  height: 220px;
+  overflow: hidden;
+}
+
+.chambre-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.chambre-card:hover .chambre-card__img {
+  transform: scale(1.08);
+}
+
+.chambre-card__body {
+  padding: 22px;
+}
+
+.chambre-card__nom {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.chambre-card__prix {
+  color: var(--accent);
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.chambre-card__btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.chambre-card__btn:hover {
+  background: #ff4f9a;
+}
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+.contact {
+  padding: 80px;
+  background: var(--bg);
+}
+
+.contact__form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact__input {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.contact__input:focus {
+  border-color: var(--accent);
+}
+
+.contact__btn {
+  padding: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact__btn:hover {
+  background: #ff4f9a;
+}
